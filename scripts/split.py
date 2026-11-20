@@ -139,7 +139,9 @@ def main():
             if mod.__class__.__name__.endswith("RMSNorm"):
                 mod.weight.data.uniform_(0.5, 1.5)
     else:
-        model = AutoModelForCausalLM.from_pretrained(args.model, dtype=dtype)
+        # load straight onto the GPU so fp32 8B doesn't need ~32 GB of host RAM
+        kw = {"device_map": args.device} if args.device.startswith("cuda") else {}
+        model = AutoModelForCausalLM.from_pretrained(args.model, dtype=dtype, **kw)
     model = model.to(args.device).eval()
     cfg = model.config
     nL, dM = cfg.num_hidden_layers, cfg.intermediate_size
