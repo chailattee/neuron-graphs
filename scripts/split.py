@@ -14,6 +14,7 @@ way, with that layer's own RMSNorm scale held fixed (direct residual path only, 
 import argparse
 import json
 import os
+import time
 
 import torch
 from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
@@ -71,7 +72,7 @@ def split_inputs(model, st, L, i, which="gate"):
     ])
     mlp = (torch.stack([st["act"][l] * (model.model.layers[l].mlp.down_proj.weight.T @ v) for l in range(L)])
            if L > 0 else torch.zeros(0, cfg.intermediate_size, dtype=v.dtype, device=v.device))
-    total = emb + attn.sum() + mlp.sum()
+    total = emb.double() + attn.double().sum() + mlp.double().sum()  # fp64 accumulation over ~400k terms on 8B
     return {
         "emb": emb, "attn": attn, "mlp": mlp, "total": total,
         "actual": st[which][L][i],          # model's own gate_proj/up_proj output
@@ -117,6 +118,9 @@ def main():
     p.add_argument("--dtype", choices=["fp32", "fp64"], default="fp32")
     p.add_argument("--targets", default="random:8", help="'L.i,L.i,...' or 'random:N' (layers >= 1)")
     p.add_argument("--prompt", default="The quick brown fox jumps over the lazy dog because")
+    p.add_argument("--targets-file", default=None, help="JSON from pick_targets.py; overrides --targets/--prompt")
+    p.add_argument("--max-targets", type=int, default=None)
+    p.add_argument("--n-prompts", type=int, default=5)
     p.add_argument("--pos", type=int, default=-1)
     p.add_argument("--topk", type=int, default=10)
     p.add_argument("--out", required=True)
@@ -140,55 +144,69 @@ def main():
     cfg = model.config
     nL, dM = cfg.num_hidden_layers, cfg.intermediate_size
 
-    ids = tok(args.prompt, return_tensors="pt").input_ids.to(args.device)
-    st = capture(model, ids, args.pos)
-
-    if args.targets.startswith("random:"):
-        g = torch.Generator().manual_seed(0)
-        n = int(args.targets.split(":")[1])
-        targets = [(int(torch.randint(1, nL, (1,), generator=g)), int(torch.randint(0, dM, (1,), generator=g)))
-                   for _ in range(n)]
+    jobs = []  # (label, prompt text, [(L, i), ...])
+    if args.targets_file:
+        spec = json.load(open(args.targets_file))
+        for c in spec["communities"][:args.max_targets]:
+            for q in c["prompts"][:args.n_prompts]:
+                jobs.append({"community": c["community"], "prompt_id": q["id"], "text": q["text"],
+                             "targets": [tuple(c["target"])]})
     else:
-        targets = [tuple(int(x) for x in t.split(".")) for t in args.targets.split(",")]
+        if args.targets.startswith("random:"):
+            g = torch.Generator().manual_seed(0)
+            n = int(args.targets.split(":")[1])
+            targets = [(int(torch.randint(1, nL, (1,), generator=g)), int(torch.randint(0, dM, (1,), generator=g)))
+                       for _ in range(n)]
+        else:
+            targets = [tuple(int(x) for x in t.split(".")) for t in args.targets.split(",")]
+        jobs.append({"text": args.prompt, "targets": targets})
 
-    res = {"model": args.model, "n_layers": nL, "dtype": args.dtype, "prompt": args.prompt,
-           "n_tokens": ids.shape[1], "pos": args.pos, "targets": []}
+    res = {"model": args.model, "n_layers": nL, "dtype": args.dtype, "pos": args.pos, "runs": []}
     worst = {"sum_vs_actual_rel": 0.0, "sum_vs_recomputed_rel": 0.0, "resid_err": 0.0, "reader_consistency": 0.0}
-    for L, i in targets:
-        entry = {"layer": L, "idx": i, "act": st["act"][L][i].item()}
-        for which in ["gate", "up"]:
-            parts = split_inputs(model, st, L, i, which)
-            scale = parts["actual"].abs().item() + 1e-12
-            e_act = (parts["total"] - parts["actual"]).abs().item()
-            e_rec = (parts["total"] - parts["recomputed"]).abs().item()
-            worst["sum_vs_actual_rel"] = max(worst["sum_vs_actual_rel"], e_act / scale)
-            worst["sum_vs_recomputed_rel"] = max(worst["sum_vs_recomputed_rel"], e_rec / scale)
-            worst["resid_err"] = max(worst["resid_err"], parts["resid_err"].item())
-            rd = readers(model, st, L, i, which)
-            # consistency: target's term in each reader's own input split equals the reader effect
-            for l, vec in rd.items():
-                j = int(vec.abs().argmax())
-                own = split_inputs(model, st, l, j, which)["mlp"][L, i]
-                worst["reader_consistency"] = max(worst["reader_consistency"], (own - vec[j]).abs().item())
-            reader_items = sorted(((l, j, vec[j].item()) for l, vec in rd.items()
-                                   for j in torch.topk(vec.abs(), min(args.topk, dM)).indices.tolist()),
-                                  key=lambda x: -abs(x[2]))[:args.topk]
-            entry[which] = {
-                "actual": parts["actual"].item(), "sum": parts["total"].item(),
-                "abs_err_vs_actual": e_act, "abs_err_vs_recomputed": e_rec,
-                "by_source": {"emb": parts["emb"].item(),
-                              "attn_per_layer": parts["attn"].sum(-1).tolist(),
-                              "mlp_per_layer": parts["mlp"].sum(-1).tolist()},
-                "top_inputs": top_contributors(parts, args.topk),
-                "top_readers": reader_items,
-            }
-        res["targets"].append(entry)
+    t0 = time.time()
+    for job in jobs:
+        ids = tok(job["text"], return_tensors="pt").input_ids.to(args.device)
+        st = capture(model, ids, args.pos)
+        run = {k: v for k, v in job.items() if k not in ("text", "targets")}
+        run.update(n_tokens=ids.shape[1], last_token=tok.decode(ids[0, args.pos]), targets=[])
+        for L, i in job["targets"]:
+            entry = {"layer": L, "idx": i, "act": st["act"][L][i].item()}
+            for which in ["gate", "up"]:
+                parts = split_inputs(model, st, L, i, which)
+                scale = parts["actual"].abs().item() + 1e-12
+                e_act = (parts["total"] - parts["actual"]).abs().item()
+                e_rec = (parts["total"] - parts["recomputed"]).abs().item()
+                worst["sum_vs_actual_rel"] = max(worst["sum_vs_actual_rel"], e_act / scale)
+                worst["sum_vs_recomputed_rel"] = max(worst["sum_vs_recomputed_rel"], e_rec / scale)
+                worst["resid_err"] = max(worst["resid_err"], parts["resid_err"].item())
+                rd = readers(model, st, L, i, which)
+                # consistency: target's term in each reader's own input split equals the reader effect
+                for l, vec in rd.items():
+                    j = int(vec.abs().argmax())
+                    own = split_inputs(model, st, l, j, which)["mlp"][L, i]
+                    worst["reader_consistency"] = max(worst["reader_consistency"], (own - vec[j]).abs().item())
+                reader_items = sorted(((l, j, vec[j].item()) for l, vec in rd.items()
+                                       for j in torch.topk(vec.abs(), min(args.topk, dM)).indices.tolist()),
+                                      key=lambda x: -abs(x[2]))[:args.topk]
+                entry[which] = {
+                    "actual": parts["actual"].item(), "sum": parts["total"].item(),
+                    "abs_err_vs_actual": e_act, "abs_err_vs_recomputed": e_rec,
+                    "by_source": {"emb": parts["emb"].item(),
+                                  "attn_per_layer": parts["attn"].sum(-1).tolist(),
+                                  "mlp_per_layer": parts["mlp"].sum(-1).tolist()},
+                    "top_inputs": top_contributors(parts, args.topk),
+                    "top_readers": reader_items,
+                }
+            run["targets"].append(entry)
+        res["runs"].append(run)
     res["worst"] = worst
+    res["seconds"] = time.time() - t0
 
     os.makedirs(args.out, exist_ok=True)
     with open(os.path.join(args.out, "results.json"), "w") as f:
         json.dump(res, f, indent=1)
-    print(json.dumps({"model": args.model, "n_layers": nL, "dtype": args.dtype, "n_targets": len(targets), **worst}))
+    print(json.dumps({"model": args.model, "n_layers": nL, "dtype": args.dtype, "n_prompts": len(jobs),
+                      "seconds": round(res["seconds"], 2), **worst}))
 
 
 if __name__ == "__main__":

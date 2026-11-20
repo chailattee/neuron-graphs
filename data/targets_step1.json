@@ -1,0 +1,1509 @@
+{
+ "source": "https://static.goodfire.ai/neuron-communities/2026-11-12-4c7e9dd",
+ "communities": [
+  {
+   "community": "163592",
+   "name": "Choose 'st' / 'nd' / 'rd' / 'th' after a number",
+   "class": "grammar",
+   "n_main_span": 4,
+   "main_span": [
+    25,
+    27
+   ],
+   "nec_med": 1.391,
+   "suff_med": 0.011,
+   "target": [
+    27,
+    10766
+   ],
+   "members": [
+    [
+     25,
+     4901
+    ],
+    [
+     25,
+     7736
+    ],
+    [
+     27,
+     4002
+    ],
+    [
+     27,
+     10766
+    ]
+   ],
+   "prompts": [
+    {
+     "id": "p8243212",
+     "text": " the pairs is greater.\n\n##### SOLUTION\n$\\angle PQR$ is greater than $\\angle NML$ because $\\angle PQR$ is obtuse and $\\angle NML$ is acute.\n\nYou're just one step away\n\nSubjective Medium Published on 09",
+     "nec": 12.409
+    },
+    {
+     "id": "p7394476",
+     "text": "# spherical shell\n\n\u2022 Apr 3",
+     "nec": 9.649
+    },
+    {
+     "id": "p7773696",
+     "text": " the decay parameter, $$X \\sim \\text{Exp}($$_________$$)$$.\n2. Calculate the following:\n1. lowest value = ________\n2. first quartile = ________\n3. 37th\u00a0percentile = ________\n4. median = ________\n5. 63",
+     "nec": 6.534
+    },
+    {
+     "id": "p2428218",
+     "text": "There are total 8 letters in Keywords, Starting with K and ending with S. In Keywords K is 11th, E is 5th, Y is 25th, W is 23",
+     "nec": 6.436
+    },
+    {
+     "id": "p6547343",
+     "text": "ted by a transversal, then the interior angles on the same side of the transversal are supplementary\n\u2022 A. False\n\u2022 B. True\n\nAsked in: Mathematics - Lines and Angles\n\n1 Verified Answer | Published on 23",
+     "nec": 5.753
+    }
+   ]
+  },
+  {
+   "community": "201027",
+   "name": "Choose 'which' / '\u043a\u043e\u0442\u043e\u0440\u044b\u0445' after a partitive (English + Russian)",
+   "class": "grammar",
+   "n_main_span": 7,
+   "main_span": [
+    19,
+    21,
+    24,
+    25,
+    26
+   ],
+   "nec_med": 1.091,
+   "suff_med": 0.193,
+   "target": [
+    26,
+    11351
+   ],
+   "members": [
+    [
+     19,
+     5446
+    ],
+    [
+     21,
+     12829
+    ],
+    [
+     24,
+     7449
+    ],
+    [
+     25,
+     2356
+    ],
+    [
+     25,
+     8386
+    ],
+    [
+     26,
+     6058
+    ],
+    [
+     26,
+     11351
+    ]
+   ],
+   "prompts": [
+    {
+     "id": "p7472732",
+     "text": "e product of n divisors H(n) 12.3302 Returns the total number of divisors (\u03c4(n)) divided by the sum of the reciprocal of each divisors\n\nThe number 23,970 can be divided by 32 positive divisors (out of",
+     "nec": 4.061
+    },
+    {
+     "id": "p917758",
+     "text": "ructure with guaranteed continuation of incentives; whereas other folks use a flat earnings degree which is indexed for increases during the general market place or are tied to productivity.\nTo decide",
+     "nec": 4.021
+    },
+    {
+     "id": "p8071421",
+     "text": " and then finishing blocks (usually limestone) were the last touch.\n\n## What is a 5 sided pyramid called?\n\npentagonal pyramid\nIn geometry, a pentagonal pyramid is a pyramid with a pentagonal base upon",
+     "nec": 2.746
+    },
+    {
+     "id": "p7387006",
+     "text": "he product of n divisors H(n) 2.99964 Returns the total number of divisors (\u03c4(n)) divided by the sum of the reciprocal of each divisors\n\nThe number 25,341 can be divided by 4 positive divisors (out of",
+     "nec": 2.703
+    },
+    {
+     "id": "p8534458",
+     "text": "\u0443 \u00ab\u041f\u043e\u0447\u0432\u0435\u043d\u043d\u043e-\u0431\u0438\u043e\u043b\u043e\u0433\u0438\u0447\u0435\u0441\u043a\u0438\u0435 \u043e\u0441\u043d\u043e\u0432\u044b \u043e\u0441\u0432\u043e\u0435\u043d\u0438\u044f \u043f\u0435\u0441\u0447\u0430\u043d\u044b\u0445 \u0437\u0435\u043c\u0435\u043b\u044c \u044e\u0433\u0430 \u0438 \u044e\u0433\u043e-\u0432\u043e\u0441\u0442\u043e\u043a\u0430 \u0421\u0421\u0421\u0420 \u043f\u043e\u0434 \u043f\u043b\u043e\u0434\u043e\u0432\u043e-\u044f\u0433\u043e\u0434\u043d\u044b\u0435 \u043d\u0430\u0441\u0430\u0436\u0434\u0435\u043d\u0438\u044f\u00bb.\n\n\u041d\u0430\u0443\u0447\u043d\u044b\u0435 \u0442\u0440\u0443\u0434\u044b \n\u0418\u043b\u044c\u044f \u041c\u0438\u0445\u0430\u0439\u043b\u043e\u0432\u0438\u0447 \u0412\u0430\u0449\u0435\u043d\u043a\u043e \u044f\u0432\u043b\u044f\u0435\u0442\u0441\u044f \u0430\u0432\u0442\u043e\u0440\u043e\u043c \u0431\u043e\u043b\u0435\u0435 160 \u043d\u0430\u0443\u0447\u043d\u044b\u0445 \u0440\u0430\u0431\u043e\u0442 \u0441\u0440\u0435\u0434\u0438",
+     "nec": 2.586
+    }
+   ]
+  },
+  {
+   "community": "225483",
+   "name": "Choose 'are' / 'is' / 'were' after 'there'",
+   "class": "grammar",
+   "n_main_span": 17,
+   "main_span": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    21
+   ],
+   "nec_med": 1.208,
+   "suff_med": 0.122,
+   "target": [
+    21,
+    13938
+   ],
+   "members": [
+    [
+     13,
+     5275
+    ],
+    [
+     14,
+     2714
+    ],
+    [
+     14,
+     5829
+    ],
+    [
+     14,
+     9685
+    ],
+    [
+     15,
+     14323
+    ],
+    [
+     16,
+     2368
+    ],
+    [
+     16,
+     11876
+    ],
+    [
+     16,
+     12263
+    ],
+    [
+     17,
+     845
+    ],
+    [
+     17,
+     10697
+    ],
+    [
+     19,
+     6537
+    ],
+    [
+     20,
+     4590
+    ],
+    [
+     20,
+     10215
+    ],
+    [
+     21,
+     9504
+    ],
+    [
+     21,
+     11187
+    ],
+    [
+     21,
+     12170
+    ],
+    [
+     21,
+     13938
+    ]
+   ],
+   "prompts": [
+    {
+     "id": "p6979357",
+     "text": "\n### Oddly\n\n##### Stage: 2 Challenge Level:\n\nFind the sum of all three-digit numbers each of whose digits is odd.\n\n##### Stage: 2 Challenge Level:\n\nUse the information to work out how many gifts there",
+     "nec": 11.375
+    },
+    {
+     "id": "p2309301",
+     "text": "Asparagus has been used from very early times as a vegetable and medicine, owing to its delicate flavour and diuretic properties. There",
+     "nec": 3.779
+    },
+    {
+     "id": "p3565085",
+     "text": "les gain knowledge and learn skills to strengthen their relationships. The event usually draws a crowd of nearly 700 people each year from across the Wasatch Front and occasionally other states.\nThere",
+     "nec": 3.6
+    },
+    {
+     "id": "p1413617",
+     "text": "ons with others that form circuits just like in a computer. Today, a century later, when researchers want to visualize neurons, they light them up from the inside rather than darkening them. And there",
+     "nec": 3.584
+    },
+    {
+     "id": "p3787749",
+     "text": " this problem, there are some fairly common reasons to look into first.\nCrohn\u2019s disease can spread throughout the entire digestive system, interfering with how it functions. Malnutrition is when there",
+     "nec": 3.126
+    }
+   ]
+  },
+  {
+   "community": "225364",
+   "name": "Compute the next binary digits in a base conversion",
+   "class": "retrieval",
+   "n_main_span": 3,
+   "main_span": [
+    24,
+    27
+   ],
+   "nec_med": 1.361,
+   "suff_med": 0.122,
+   "target": [
+    27,
+    9804
+   ],
+   "members": [
+    [
+     24,
+     8740
+    ],
+    [
+     24,
+     13103
+    ],
+    [
+     27,
+     9804
+    ]
+   ],
+   "prompts": [
+    {
+     "id": "p7851202",
+     "text": "represents balance, understanding, happiness.... Find out more about the number 6\n\nOther ways to write 6666\nIn letter Six thousand six hundred and sixty-six\nIn roman numeral MMMMMMDCLXVI\nIn binary 110",
+     "nec": 10.229
+    },
+    {
+     "id": "p6486312",
+     "text": "y)\nb = 4 =  0100 (Binary)\n\na | b = 1010\n|\n0100\n= 1110\n= 14 (Decimal)         ```\n\nXOR\u00a0Operator\n\nXOR\u00a0Operator (`^`) gives\u00a01\u00a0for\u00a0odd\u00a0numbers of\u00a01s, otherwise\u00a00.\n\n```12 = 00001100 (In Binary)\n25 = 000110",
+     "nec": 9.486
+    },
+    {
+     "id": "p7431676",
+     "text": "hty-five) is the natural number following 84 and preceding 86.\n\n \u2190 84 85 86 \u2192\nCardinal eighty-five\nOrdinal 85th\n(eighty-fifth)\nFactorization 5 \u00d7 17\nDivisors 1, 5, 17, 85\nRoman numeral LXXXV\nBinary 101",
+     "nec": 6.105
+    },
+    {
+     "id": "p6420099",
+     "text": "# Classification of 37027\n\n\u2022 Arithmetic\n\u2022 Semiprime\n\u2022 Deficient\n\n\u2022 Polite\n\n\u2022 Heptagonal\n\n\u2022 Square Free\n\n### Other numbers\n\n\u2022 LucasCarmichael\n\n## Base conversion (37027)\n\nBase System Value\n2 Binary 100",
+     "nec": 3.749
+    },
+    {
+     "id": "p7257175",
+     "text": "I. Convert decimal to binary\nFor example, convert 55 to binary\n2 | 55\n27-1 bit\n13-1 second place\n6-1, third place\n3-0 fourth digit\n1-1 fifth place\nThe last divisor 1 is the seventh digit, that is, 110",
+     "nec": 2.635
+    }
+   ]
+  },
+  {
+   "community": "180900",
+   "name": "Copy the title term from earlier in the document",
+   "class": "retrieval",
+   "n_main_span": 7,
+   "main_span": [
+    23,
+    24,
+    25,
+    27
+   ],
+   "nec_med": 2.134,
+   "suff_med": 0.198,
+   "target": [
+    27,
+    7545
+   ],
+   "members": [
+    [
+     23,
+     6134
+    ],
+    [
+     23,
+     9338
+    ],
+    [
+     24,
+     6644
+    ],
+    [
+     25,
+     5948
+    ],
+    [
+     25,
+     8114
+    ],
+    [
+     25,
+     12040
+    ],
+    [
+     27,
+     7545
+    ]
+   ],
+   "prompts": [
+    {
+     "id": "p8325557",
+     "text": "). Now we multiply by the Harmonic Numbers function which gives: K2( t) = K( t) times k.\n\nThe Harmonic Numbers function is also known as \"K4\" because of the initials of the letters K and 4. K suggests",
+     "nec": 26.238
+    },
+    {
+     "id": "p7593892",
+     "text": ". This is attained when we use the Magma Object formula.\n\nThe factor of being a consistent element is called the system of formulas in Magma Object formulas. This is sometimes called the main Class.\n\n",
+     "nec": 23.413
+    },
+    {
+     "id": "p8411103",
+     "text": " Parabolic Reflector Class assignment assistance service. These resources typically do not need a membership charge or any kind of investment.\n\nThe answers supplied are the outcome of complex-variable",
+     "nec": 22.064
+    },
+    {
+     "id": "p6338937",
+     "text": "est quickest ways to solve a question, formulas, shortcuts and tips and tricks to solve various easiest methods to solve Time and Work Question Quickly. It contains all the Quantitative Aptitude topic",
+     "nec": 21.425
+    },
+    {
+     "id": "p6375924",
+     "text": "Markov Algorithm Class task assistance service. These resources normally do not require a membership fee or any type of financial investment.\n\nThe responses provided are the result of complex-variable",
+     "nec": 20.947
+    }
+   ]
+  },
+  {
+   "community": "228409",
+   "name": "Recall the day of the month after a month name",
+   "class": "retrieval",
+   "n_main_span": 11,
+   "main_span": [
+    25,
+    26
+   ],
+   "nec_med": 1.279,
+   "suff_med": 0.186,
+   "target": [
+    26,
+    8597
+   ],
+   "members": [
+    [
+     25,
+     1032
+    ],
+    [
+     25,
+     1819
+    ],
+    [
+     25,
+     2575
+    ],
+    [
+     25,
+     2728
+    ],
+    [
+     25,
+     4225
+    ],
+    [
+     25,
+     5170
+    ],
+    [
+     25,
+     6162
+    ],
+    [
+     26,
+     1322
+    ],
+    [
+     26,
+     1339
+    ],
+    [
+     26,
+     1788
+    ],
+    [
+     26,
+     8597
+    ]
+   ],
+   "prompts": [
+    {
+     "id": "p6778707",
+     "text": " and 5 (black)\n\n6 and 4 (white)\n\n7 and 3 (red)\n\n8 and 2 (orange)\n\n9 and 1 (green)\n\nHe\u2019s like \u201cthey go together!\u201d.\u00a0 I love it when he discovers and learn things on his own. Amazing!\n\n## Monday, August ",
+     "nec": 6.364
+    },
+    {
+     "id": "p1346666",
+     "text": "generally interpreted.\nShabbat Shalom...please enjoy the Shabbat respite from the Three Weeks, and no public display of mourning, please!\nThursday, July 12, 2007\nWednesday, July 11, 2007\nSunday, July ",
+     "nec": 6.03
+    },
+    {
+     "id": "p4944086",
+     "text": "s) || 3 || 3:00\n|-  style=\"background:#CCFFCC;\"\n| 2010-12-18 ||Win ||align=left| Sonlam Sor.Udomson|| SNKA SOUL IN THE RING VII|| Tokyo, Japan || TKO || 3 ||\n|-  style=\"background:#CCFFCC;\"\n| 2010-10-",
+     "nec": 4.305
+    },
+    {
+     "id": "p8332721",
+     "text": "t I can keep walking to and from school once school starts, and it probably won't take much more than that to meet my goal once I'm running around my classroom everyday!\n\n-Kathryn\n\n## Tuesday, August ",
+     "nec": 3.961
+    },
+    {
+     "id": "p5362625",
+     "text": "The fifth season of the television comedy series Mike & Molly began airing on December 8, 2014, in its new Monday at 8:30 pm timeslot and concluded on May ",
+     "nec": 3.809
+    }
+   ]
+  },
+  {
+   "community": "183515",
+   "name": "Topic: beauty pageant ('Miss', 'pageant', 'beauty')",
+   "class": "topic",
+   "n_main_span": 2,
+   "main_span": [
+    21,
+    23
+   ],
+   "nec_med": 1.071,
+   "suff_med": 0.171,
+   "target": [
+    23,
+    4014
+   ],
+   "members": [
+    [
+     21,
+     7711
+    ],
+    [
+     23,
+     4014
+    ]
+   ],
+   "prompts": [
+    {
+     "id": "p4897730",
+     "text": "Francisca Luhong James (born 14 October 1995) is a Malaysian model and beauty pageant titleholder who was crowned",
+     "nec": 1.576
+    },
+    {
+     "id": "p5639761",
+     "text": "Catalina Morales G\u00f3mez (born December 11, 1990) is a Colombian-Puerto Rican model, television personality and",
+     "nec": 1.387
+    },
+    {
+     "id": "p4996326",
+     "text": "Kathleen McClellan is an American actress, model, television host, and former",
+     "nec": 1.295
+    },
+    {
+     "id": "p4643549",
+     "text": " Minh City, Vietnam. Miss Vietnam 2018 Tr\u1ea7n Ti\u1ec3u Vy crowned her successor \u0110\u1ed7 Th\u1ecb H\u00e0 at the end of the event.\n\nThe pageant crowned the Vietnam representatives to compete in four of international beauty",
+     "nec": 1.212
+    },
+    {
+     "id": "p6222802",
+     "text": "Meagan Elise Fuller (born September 25, 1992) is an American beauty",
+     "nec": 1.19
+    }
+   ]
+  },
+  {
+   "community": "216325",
+   "name": "Topic: grammar terms ('tense', 'partic|iple', 'acc|usative')",
+   "class": "topic",
+   "n_main_span": 7,
+   "main_span": [
+    21,
+    22
+   ],
+   "nec_med": 1.016,
+   "suff_med": 0.177,
+   "target": [
+    22,
+    13969
+   ],
+   "members": [
+    [
+     21,
+     4895
+    ],
+    [
+     21,
+     11155
+    ],
+    [
+     21,
+     12733
+    ],
+    [
+     22,
+     3247
+    ],
+    [
+     22,
+     10627
+    ],
+    [
+     22,
+     13057
+    ],
+    [
+     22,
+     13969
+    ]
+   ],
+   "prompts": [
+    {
+     "id": "p222537",
+     "text": "se part of the verb \u201cbe\u201d as the first part of the verb phrase and end with the main verb + ing.\n\u2022 A perfect tense always uses part of \u201chave\u201d as the first part of the verb phrase and ends with the past",
+     "nec": 1.833
+    },
+    {
+     "id": "p478986",
+     "text": "y each month to spend on yourself and not on cigarettes.\nHow do I quit smoking?\n- Make a serious mental commitment to quitting.\n- Set a quit date.\n- Refer to yourself as to a non-smoker in the present",
+     "nec": 1.581
+    },
+    {
+     "id": "p57852",
+     "text": "the nominal case system in terms of the reduction of the number of cases from seven to four. This phonologically motivated process resulted ultimately in the rise of the binary distinction of the \u201cabs",
+     "nec": 1.567
+    },
+    {
+     "id": "p2261018",
+     "text": "herit a share of a disputed estate. Near the end of his speech, he appeals to the jury: \u03c0\u03b1\u03c1\u03b1\u03b4\u03af\u03b4\u03c9\u03bc\u03b9 \u03bf\u03bd \u03bc\u03bd \u03c4\u03bd \u03c0\u03b1\u03b4\u03b1 \u03c4\u03bf\u03c5\u03c4\u03bf\u03bd\u03af, \u03bd\u03b4\u03c1\u03b5\u03c2 \u03b4\u03b9\u03ba\u03b1\u03c3\u03c4\u03b1\u03af, \u03c0\u03b9\u03bc\u03b5\u03bb\u03b7\u03b8\u03bd\u03b1\u03b9 Demosthenes 43.81 \u03c0\u03b9\u03bc\u03b5\u03bb\u03b7\u03b8\u03bd\u03b1\u03b9 take care of \u03c4\u03bf\u03c5\u03c4\u03bf\u03bd\u03af (",
+     "nec": 1.223
+    },
+    {
+     "id": "p1875213",
+     "text": "world it describes. For example, traditional grammar analyses a sentence such as \u2018Wellington defeated Napoleon at Waterloo\u2019 as\n(1a) Wellington [Subject] defeated [Verb] Napoleon [Object] at Waterloo [",
+     "nec": 1.161
+    }
+   ]
+  },
+  {
+   "community": "122510",
+   "name": "Say a standalone space before a date (held on, from, between)",
+   "class": "formatting",
+   "n_main_span": 3,
+   "main_span": [
+    20,
+    26
+   ],
+   "nec_med": 1.041,
+   "suff_med": 0.021,
+   "target": [
+    26,
+    11370
+   ],
+   "members": [
+    [
+     20,
+     12051
+    ],
+    [
+     26,
+     596
+    ],
+    [
+     26,
+     11370
+    ]
+   ],
+   "prompts": [
+    {
+     "id": "p3559099",
+     "text": "dly rose from about US$0.30 to US$32 before returning to US$2. In the latter half of 2012 and during the 2012\u201313 Cypriot financial crisis, the bitcoin price began to rise, reaching a high of US$266 on",
+     "nec": 19.437
+    },
+    {
+     "id": "p6230050",
+     "text": "The 1974 Bexley Council election took place on",
+     "nec": 4.652
+    },
+    {
+     "id": "p4690827",
+     "text": "The men's 400 metres at the 1962 European Athletics Championships was held in Belgrade, then Yugoslavia, at JNA Stadium on",
+     "nec": 4.277
+    },
+    {
+     "id": "p4217779",
+     "text": "itantly with methadone should be evaluated for interaction potential; clinicians are advised to evaluate individual response to drug therapy before making a dosage adjustment.\nLast reviewed on RxList:",
+     "nec": 3.834
+    },
+    {
+     "id": "p5025058",
+     "text": "r Honours were appointments by many of the Commonwealth realms of King George VI to various orders and honours to reward and highlight good works by citizens of those countries. They were announced on",
+     "nec": 3.133
+    }
+   ]
+  },
+  {
+   "community": "205227",
+   "name": "Complete a LaTeX / citation fragment ('\\end{', 'et al', '\\infty')",
+   "class": "formatting",
+   "n_main_span": 5,
+   "main_span": [
+    24,
+    25,
+    26,
+    27,
+    29
+   ],
+   "nec_med": 3.044,
+   "suff_med": 0.0,
+   "target": [
+    29,
+    10666
+   ],
+   "members": [
+    [
+     24,
+     8082
+    ],
+    [
+     25,
+     4265
+    ],
+    [
+     26,
+     14003
+    ],
+    [
+     27,
+     3778
+    ],
+    [
+     29,
+     10666
+    ]
+   ],
+   "prompts": [
+    {
+     "id": "p7506649",
+     "text": "_{k=0}^\\infty e^{-\\int_0^{w+k/m} \\delta(s)+\\mu(x+m)ds}$$\n\n$$=\\text{lim}_{m\\rightarrow \\infty }\\frac{1}{m}\\sum_{k=0}^\\infty e^{-\\int_0^{w+k/m} \\delta(s)ds }P(T>w+k/m)$$\n\n$$=\\text{lim}_{m\\rightarrow \\in",
+     "nec": 12.427
+    },
+    {
+     "id": "p6565536",
+     "text": "{n + 0 - 1}{n-1}, \\binom{n + 1 - 1}{n-1}, ..., \\binom{n + k - 1}{n-1}, ... \\right ) \\end{align}\n\nThe generating function for $(a_k)_{k=0}$ is therefore:\n\n(4)\n\\begin{align} \\quad F(x) = \\sum_{k=0}^{\\in",
+     "nec": 11.008
+    },
+    {
+     "id": "p6775107",
+     "text": "CBE$$:\n\n\\begin{align*} \\cos C\\hat{B}E & = \\frac{\\text{adjacent}}{\\text{hypotenuse}} \\\\ & = \\frac{\\sqrt{7}}{5} \\\\ & = \\text{0,52915...} \\\\ C\\hat{B}E & = \\text{58,0519...} \\\\ & \\approx \\text{58,1}\u00b0 \\end",
+     "nec": 10.633
+    },
+    {
+     "id": "p6603531",
+     "text": "ad\\text{or}\\qquad r\\:=\\:\\frac{ke}{1 + e\\cos\\theta}$ . where $e$ = eccentricity\n\nAnd these rules: . $\\begin{array}{ccc} e < 1 & \\text{ellipse} \\\\ e = 1 & \\text{parabola} \\\\ e > 1 & \\text{hyperbola}\\end",
+     "nec": 9.252
+    },
+    {
+     "id": "p6928065",
+     "text": "ate the sum of the interior angles of a pentagon.\n\nFirst, write the number of sides that are in a pentagon.\n\n5\n\nNext, plug the number of sides in to the formula.\n\n(52)(180)\\begin{align*}(5-2)(180)\\end",
+     "nec": 9.108
+    }
+   ]
+  },
+  {
+   "community": "228771",
+   "name": "Complete a LaTeX command after '\\'",
+   "class": "formatting",
+   "n_main_span": 39,
+   "main_span": [
+    17,
+    18,
+    19,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+   ],
+   "nec_med": 4.098,
+   "suff_med": 0.122,
+   "target": [
+    27,
+    14047
+   ],
+   "members": [
+    [
+     17,
+     2470
+    ],
+    [
+     17,
+     14009
+    ],
+    [
+     18,
+     309
+    ],
+    [
+     18,
+     3934
+    ],
+    [
+     18,
+     8413
+    ],
+    [
+     19,
+     3407
+    ],
+    [
+     19,
+     4195
+    ],
+    [
+     19,
+     4523
+    ],
+    [
+     19,
+     6894
+    ],
+    [
+     19,
+     8738
+    ],
+    [
+     21,
+     2356
+    ],
+    [
+     21,
+     2902
+    ],
+    [
+     21,
+     3049
+    ],
+    [
+     21,
+     4208
+    ],
+    [
+     21,
+     5528
+    ],
+    [
+     21,
+     11330
+    ],
+    [
+     22,
+     4167
+    ],
+    [
+     22,
+     8569
+    ],
+    [
+     22,
+     12372
+    ],
+    [
+     22,
+     13993
+    ],
+    [
+     23,
+     8425
+    ],
+    [
+     23,
+     10660
+    ],
+    [
+     24,
+     5056
+    ],
+    [
+     24,
+     5201
+    ],
+    [
+     24,
+     5264
+    ],
+    [
+     24,
+     7286
+    ],
+    [
+     24,
+     10190
+    ],
+    [
+     24,
+     13099
+    ],
+    [
+     25,
+     1766
+    ],
+    [
+     25,
+     5369
+    ],
+    [
+     26,
+     134
+    ],
+    [
+     26,
+     1802
+    ],
+    [
+     26,
+     7367
+    ],
+    [
+     26,
+     7717
+    ],
+    [
+     26,
+     12977
+    ],
+    [
+     27,
+     4371
+    ],
+    [
+     27,
+     6196
+    ],
+    [
+     27,
+     6610
+    ],
+    [
+     27,
+     14047
+    ]
+   ],
+   "prompts": [
+    {
+     "id": "p7938451",
+     "text": "a>beta , if a_n =(alpha)^n - (beta)^n , n geq 1 then (a_10 - 2a_8)/(2a_9)?\n\nMar 7, 2018\n\n$3$\n\n#### Explanation:\n\n$\\alpha$ and $\\beta$ are roots of ${x}^{2} - 6 x - 2$\n\nSo, $\\implies {\\alpha}^{2} - 6 \\",
+     "nec": 11.612
+    },
+    {
+     "id": "p6580137",
+     "text": "at\n\n$\\displaystyle \\int{\\frac{e^{\\frac{1}{x}}}{x^2}\\,dx} = \\int{e^{x^{-1}}\\,x^{-2}\\,dx}$\n\n$\\displaystyle = -\\int{e^{x^{-1}}(-x^{-2})\\,dx}$.\n\nNow let $\\displaystyle u = x^{-1}$ so that $\\displaystyle \\",
+     "nec": 11.421
+    },
+    {
+     "id": "p7437875",
+     "text": "=\\mathrm{binomial}\\left(n+a,n\\right)\\mathrm{KummerM}\\left(-n,a+1,x\\right)$\n\nExamples\n\n > $\\mathrm{LaguerreL}\\left(3,x\\right)$\n ${\\mathrm{LaguerreL}}{}\\left({3}{,}{x}\\right)$ (1)\n > $\\mathrm{simplify}\\",
+     "nec": 11.047
+    },
+    {
+     "id": "p7125949",
+     "text": "\\lambda_{\\mathrm{A}}-\\lambda_{\\mathrm{B}}\\right) \\cdot \\mathrm{t}=1$\n\n$\\Rightarrow \\mathrm{t}=\\frac{1}{\\left(\\lambda_{\\mathrm{B}}-\\lambda_{\\mathrm{A}}\\right)} \\mathrm{t}=\\frac{1}{10 \\lambda-\\lambda}=\\",
+     "nec": 9.502
+    },
+    {
+     "id": "p7368402",
+     "text": "called the Euclidean norm on Rn.\n\nFinally, one can use the norm to define a metric (or distance function) on Rn by\n\n${\\displaystyle d(\\mathbf {x} ,\\mathbf {y} )=\\|\\mathbf {x} -\\mathbf {y} \\|={\\sqrt {\\",
+     "nec": 9.203
+    }
+   ]
+  },
+  {
+   "community": "89170",
+   "name": "Say 'by' after a passive or means context (published, exchange)",
+   "class": "lexical",
+   "n_main_span": 2,
+   "main_span": [
+    28,
+    29
+   ],
+   "nec_med": 1.74,
+   "suff_med": 0.121,
+   "target": [
+    29,
+    4663
+   ],
+   "members": [
+    [
+     28,
+     13750
+    ],
+    [
+     29,
+     4663
+    ]
+   ],
+   "prompts": [
+    {
+     "id": "p1339724",
+     "text": "ctuate within a range of \u00b11% from the currency's par exchange rate. In Japan, the Foreign Exchange Bank Law was introduced in 1954. As a result, the Bank of Tokyo became the center of foreign exchange",
+     "nec": 13.191
+    },
+    {
+     "id": "p7014496",
+     "text": "\n### How Old Are the Children?\n\n##### Age 11 to 14 Challenge Level:\n\nA student in a maths class was trying to get some information from her teacher. She was given some clues and then the teacher ended",
+     "nec": 13.0
+    },
+    {
+     "id": "p326505",
+     "text": "er before.\nToy trains were altered when M\u00e4rklina German company that specialized in doll house accessories, sought to make an equivalent toy for boys where a continuous revenue stream could be ensured",
+     "nec": 12.776
+    },
+    {
+     "id": "p6540174",
+     "text": " D= 128 degrees. By using this website, you agree to our Cookie Policy. Get free math help from a teacher you understand. that is the only number given . a or more of your copyrights, please notify us",
+     "nec": 11.062
+    },
+    {
+     "id": "p2431795",
+     "text": " (Departamento de Astronomia, Universidad de Chile, Chile).\nESO is the foremost intergovernmental astronomy organisation in Europe and the world\u2019s most productive ground-based astronomical observatory",
+     "nec": 9.625
+    }
+   ]
+  },
+  {
+   "community": "227186",
+   "name": "Say 'well' (water) after a well-site cue (Bubbling, agricultural)",
+   "class": "lexical",
+   "n_main_span": 6,
+   "main_span": [
+    28
+   ],
+   "nec_med": 1.199,
+   "suff_med": 0.078,
+   "target": [
+    28,
+    14088
+   ],
+   "members": [
+    [
+     28,
+     390
+    ],
+    [
+     28,
+     2925
+    ],
+    [
+     28,
+     3392
+    ],
+    [
+     28,
+     3541
+    ],
+    [
+     28,
+     11224
+    ],
+    [
+     28,
+     14088
+    ]
+   ],
+   "prompts": [
+    {
+     "id": "p1407826",
+     "text": "gees in search of a place to rest and protection from the summer heat. Among the large premises that could house refugees were the movie theaters and amusement centers. The Embassy Theater on Bubbling",
+     "nec": 4.329
+    },
+    {
+     "id": "p5850900",
+     "text": "than 120,000 remain housed there. In 2015, \"more than 40 Rohingya were massacred in the village of Du Chee Yar Tan by local men, the U.N. confirmed. Among the findings were 10 severed heads in a water",
+     "nec": 2.649
+    },
+    {
+     "id": "p1554922",
+     "text": "o hide the loss of an eye, incurred in earlier years when he had served as a common soldier; the sect was after fierce fighting suppressed by the Caliph, and Hakim is said to have flung himself into a",
+     "nec": 2.161
+    },
+    {
+     "id": "p5688529",
+     "text": "ayer is not allowed at the site. Israeli forces stormed the mosque.19 Al-Aqsa mosque guards and 4 Israeli policemen were injured during the clashes.\n Israeli settlers filled in an ancient agricultural",
+     "nec": 2.148
+    },
+    {
+     "id": "p1460256",
+     "text": "zarote, Tenerife, La Palma and El Hierro) have historical records of eruptions since European discovery. The islands rise from Jurassic oceanic crust associated with the opening of the Atlantic. Under",
+     "nec": 2.071
+    }
+   ]
+  },
+  {
+   "community": "206202",
+   "name": "Say the second 'as' of 'as X as' (as much as, as many as)",
+   "class": "lexical",
+   "n_main_span": 13,
+   "main_span": [
+    3,
+    4,
+    6,
+    9,
+    12,
+    16,
+    17,
+    18,
+    21,
+    22,
+    23
+   ],
+   "nec_med": 1.058,
+   "suff_med": 0.17,
+   "target": [
+    23,
+    6519
+   ],
+   "members": [
+    [
+     3,
+     4874
+    ],
+    [
+     4,
+     4908
+    ],
+    [
+     6,
+     2541
+    ],
+    [
+     9,
+     12127
+    ],
+    [
+     12,
+     10645
+    ],
+    [
+     16,
+     5749
+    ],
+    [
+     16,
+     9702
+    ],
+    [
+     17,
+     8691
+    ],
+    [
+     18,
+     3274
+    ],
+    [
+     21,
+     4169
+    ],
+    [
+     21,
+     13572
+    ],
+    [
+     22,
+     11645
+    ],
+    [
+     23,
+     6519
+    ]
+   ],
+   "prompts": [
+    {
+     "id": "p7256542",
+     "text": "uare number.\n\nIt is an amenable number.\n\n317605 is a deficient number, since it is larger than the sum of its proper divisors (63527).\n\n317605 is an equidigital number, since it uses as much as digits",
+     "nec": 26.5
+    },
+    {
+     "id": "p7581946",
+     "text": "its digits and the basic arithmetic operations.\n\n2503 is a deficient number, since it is larger than the sum of its proper divisors (1).\n\n2503 is an equidigital number, since it uses as much as digits",
+     "nec": 25.875
+    },
+    {
+     "id": "p7943324",
+     "text": "(50604).\n\n2101207 is an apocalyptic number.\n\n101207 is a deficient number, since it is larger than the sum of its proper divisors (1).\n\n101207 is an equidigital number, since it uses as much as digits",
+     "nec": 25.875
+    },
+    {
+     "id": "p6626210",
+     "text": "pocalyptic number.\n\nIt is an amenable number.\n\n22273 is a deficient number, since it is larger than the sum of its proper divisors (1).\n\n22273 is an equidigital number, since it uses as much as digits",
+     "nec": 22.5
+    },
+    {
+     "id": "p318513",
+     "text": "keep its temperature for 24 hours, according to the Food Safety and Inspection Service (FSIS).\nIf the power stays out for a long time, buy dry or block ice to keep the refrigerator and freezer as cold",
+     "nec": 5.891
+    }
+   ]
+  },
+  {
+   "community": "197918",
+   "name": "Suppress 'edit' / 'editor'",
+   "class": "calibration",
+   "n_main_span": 4,
+   "main_span": [
+    25,
+    26,
+    29
+   ],
+   "nec_med": 1.19,
+   "suff_med": 0.111,
+   "target": [
+    29,
+    12533
+   ],
+   "members": [
+    [
+     25,
+     7432
+    ],
+    [
+     26,
+     8097
+    ],
+    [
+     29,
+     1546
+    ],
+    [
+     29,
+     12533
+    ]
+   ],
+   "prompts": [
+    {
+     "id": "p1781286",
+     "text": "Music 7 is a sound synthesis software that belongs to Music N family of programming language for computer music. It was developed by Godfrey Winham and Hubert Howe.\nBackground history",
+     "nec": 4.109
+    },
+    {
+     "id": "p3462799",
+     "text": " that is to take place within the future. The \"III\", which is a Roman typographical error for the number \"3\", means that it has to be preceded by two more civlizations.\nCivilizations: a brief overview",
+     "nec": 3.511
+    },
+    {
+     "id": "p3686706",
+     "text": "lonial subjects (art. 58,59)\n- fees and fines paid with regards to the Code Noir must go to the royal administration, but one third would be assigned to the local hospital (art. 60)\nIn popular culture",
+     "nec": 3.425
+    },
+    {
+     "id": "p6711439",
+     "text": "n so that you can read Babette's message.\n\n### RSA, From Babette's Perspective\n\nby Sarah Arpin, Eva Goedhart\n\n### RSA With Digital Signatures\n\nby Sarah Arpin, Eva Goedhart\n\ninteract/cryptography (last",
+     "nec": 3.321
+    },
+    {
+     "id": "p6690259",
+     "text": "at that. Aug 17, 2013 at 1:51\n\u2022 There are algorithms, but I cannot think of anything one would call a formula, unless you count a recurrence as a formula. Aug 17, 2013 at 1:52\n\u2022 Oops, didn't read your",
+     "nec": 2.622
+    }
+   ]
+  },
+  {
+   "community": "194624",
+   "name": "Suppress 'capital'",
+   "class": "calibration",
+   "n_main_span": 6,
+   "main_span": [
+    26,
+    27,
+    29
+   ],
+   "nec_med": 1.252,
+   "suff_med": 0.148,
+   "target": [
+    29,
+    3214
+   ],
+   "members": [
+    [
+     26,
+     2651
+    ],
+    [
+     26,
+     3931
+    ],
+    [
+     27,
+     8012
+    ],
+    [
+     27,
+     10222
+    ],
+    [
+     27,
+     11898
+    ],
+    [
+     29,
+     3214
+    ]
+   ],
+   "prompts": [
+    {
+     "id": "p5339704",
+     "text": "the same policies, though their stances differed on the policy of capital punishment. Hilkemann declared that it was \"still necessary for the more heinous crimes,\" while Ryan stated, \"I do not support",
+     "nec": 3.471
+    },
+    {
+     "id": "p5074699",
+     "text": "are No. 15.\n\nOver the course of 1791-1792, L'Enfant created his plan for the city, full of symbolic design elements and sweeping vistas (see: L'Enfant Plan). Jefferson, though his humble image for the",
+     "nec": 3.116
+    },
+    {
+     "id": "p4751837",
+     "text": "uld follow.  One of the Nazi Party's first steps was to eliminate small corporations, which Hitler classified as any corporation with capital under $40,000.  The establishment of new corporations with",
+     "nec": 3.05
+    },
+    {
+     "id": "p416046",
+     "text": "i soldiers to go home and not be killed.\nBut a strategy nicknamed \u201cBaghdad First,\u201d which called for the military to rapidly sweep past population centers in order to topple the pillars of power in the",
+     "nec": 2.952
+    },
+    {
+     "id": "p1367850",
+     "text": "st in the world.\nThink New York City is the state capital of New York? Then you may have a bit of trouble with this state capitals quiz. Give it a shot and learn a little something along the way. (The",
+     "nec": 2.773
+    }
+   ]
+  },
+  {
+   "community": "225930",
+   "name": "Suppress 'healthy'",
+   "class": "calibration",
+   "n_main_span": 14,
+   "main_span": [
+    25,
+    26,
+    28,
+    29
+   ],
+   "nec_med": 1.224,
+   "suff_med": 0.185,
+   "target": [
+    29,
+    7755
+   ],
+   "members": [
+    [
+     25,
+     674
+    ],
+    [
+     25,
+     5657
+    ],
+    [
+     25,
+     8080
+    ],
+    [
+     26,
+     2857
+    ],
+    [
+     26,
+     7208
+    ],
+    [
+     28,
+     905
+    ],
+    [
+     28,
+     3117
+    ],
+    [
+     28,
+     4465
+    ],
+    [
+     28,
+     11118
+    ],
+    [
+     29,
+     1765
+    ],
+    [
+     29,
+     5021
+    ],
+    [
+     29,
+     5185
+    ],
+    [
+     29,
+     7621
+    ],
+    [
+     29,
+     7755
+    ]
+   ],
+   "prompts": [
+    {
+     "id": "p1860423",
+     "text": "erson. Unfortunately, the worst thing for your nervous system is also another person. An unhealthy relationship can screw up your body budget and, with it, your health and your life. So what makes for",
+     "nec": 2.841
+    },
+    {
+     "id": "p3717188",
+     "text": "a deterrent, sending a message that negligence will not be tolerated and that those who cause harm will be held legally responsible. Overall, personal injury laws play a vital role in safeguarding the",
+     "nec": 2.528
+    },
+    {
+     "id": "p3574194",
+     "text": "nce significant reduction in their symptoms. Many eating disorders are thought to be behavioral patterns stemming from emotional conflicts that need to be resolved in order for the sufferer to develop",
+     "nec": 2.499
+    },
+    {
+     "id": "p3227290",
+     "text": "o a subconscious assurance that he will never leave her.\n3. An incestuous relationship may develop. Inappropriate feelings for her son is a form of child abuse and can be demoralizing.\nHow to maintain",
+     "nec": 2.362
+    },
+    {
+     "id": "p3913365",
+     "text": "conditions, including diabetic retinopathy, macular degeneration, and nearsightedness.\nFortunately, there are numerous daily practices you can adopt to promote the well-being of your eyes and maintain",
+     "nec": 2.334
+    }
+   ]
+  },
+  {
+   "community": "220125",
+   "name": "Suppress 'invent' / 'invention'",
+   "class": "calibration",
+   "n_main_span": 1,
+   "main_span": [
+    29
+   ],
+   "nec_med": 1.267,
+   "suff_med": 0.045,
+   "target": [
+    29,
+    8933
+   ],
+   "members": [
+    [
+     29,
+     8933
+    ]
+   ],
+   "prompts": [
+    {
+     "id": "p2029497",
+     "text": "he Web would be too expensive and would therefore not become used worldwide. He therefore passed up a fortune so the world could learn and communicate.\nthat Robert Adler has the dubious distinction of",
+     "nec": 3.503
+    },
+    {
+     "id": "p2147696",
+     "text": " problem with this thinking is two-fold. First, it assumes that we will always be able to create technology that will save the day. That is a very large assumption. Should we also assume that whomever",
+     "nec": 2.942
+    },
+    {
+     "id": "p296451",
+     "text": "c comedy about the invention of the vibrator. Hugh Dancy plays a doctor in Victorian England who's torn between the staid values of the medical establishment and his progressive new ideas. And then he",
+     "nec": 2.695
+    },
+    {
+     "id": "p4006145",
+     "text": " Wisconsin farming with hand labor and horse-drawn plow to the use of motorized tractors and other modern farm machinery. Also in the room is a portrait of Christopher Latham Sholes (1819 \u2013 1890), the",
+     "nec": 2.631
+    },
+    {
+     "id": "p3151480",
+     "text": "of radiation, and experiencing a more extreme thermal environment.\nThese are solvable, Cox said. \u201cIt\u2019s harder, but it is definitely not impossible. The technology is very much there. You don\u2019t have to",
+     "nec": 2.596
+    }
+   ]
+  },
+  {
+   "community": "162431",
+   "name": "Suppress 'logic' / 'logical' / 'rational'",
+   "class": "calibration",
+   "n_main_span": 3,
+   "main_span": [
+    26,
+    27
+   ],
+   "nec_med": 1.027,
+   "suff_med": 0.058,
+   "target": [
+    27,
+    11581
+   ],
+   "members": [
+    [
+     26,
+     7253
+    ],
+    [
+     26,
+     8588
+    ],
+    [
+     27,
+     11581
+    ]
+   ],
+   "prompts": [
+    {
+     "id": "p1847594",
+     "text": "ating the dose; if, finally, he knows the\nobstacles to recovery in each case and is aware how to remove them, so that the restoration may\nbe permanent, then he understands how to treat judiciously and",
+     "nec": 4.606
+    },
+    {
+     "id": "p7604674",
+     "text": "ction.\nDigital logic is the foundation, not only of computing but also\nmany other electronic devices and control systems found in\nalmost every part of modern life.\nThis module introduces the basics of",
+     "nec": 2.484
+    },
+    {
+     "id": "p664003",
+     "text": "le's preferences and willingness to serve for a certain wage, doesn't the logic that takes you from a system of conscription to the hybrid Civil War system, to the all volunteer army, doesn't the, the",
+     "nec": 2.2
+    },
+    {
+     "id": "p7445651",
+     "text": "be preconfigured. Logic Grid puzzles come with a handy interactive grid that will help you solve the puzzle based on the given clues. This very easy logic puzzle will help you understand the basics of",
+     "nec": 2.023
+    },
+    {
+     "id": "p8256348",
+     "text": "e will help in your defense of the faith. For more information on logical fallacies\u2014including many not covered in this series\u2014consider reading The Ultimate Proof of Creation, which has two chapters on",
+     "nec": 1.98
+    }
+   ]
+  }
+ ]
+}
