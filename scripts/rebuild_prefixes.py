@@ -85,7 +85,8 @@ def sample(counts, n, seed):
 def load_prompts(paths):
     out = {}
     for p in paths:
-        d = json.load(open(p))
+        raw = open(p, "rb").read()
+        d = json.loads(gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw)
         if "communities" in d:  # targets file from pick_targets.py
             for c in d["communities"]:
                 for q in c["prompts"]:
@@ -137,8 +138,62 @@ def cmd_match(a):
               open(os.path.join(a.out, f"match_seed{a.seed}.json"), "w"), indent=1)
 
 
+def cmd_locate(a):
+    """Find each released prompt text inside the rebuilt documents and recover its full prefix token ids.
+
+    Independent of the sampling and of how prompt ids map to manifest rows: the released text ends at the target
+    token, so its end in the document text gives the target's character offset, and the tokenizer's offset mapping
+    gives the target's token position. Writes one JSON line per prompt with the prefix ids (BOS through target)."""
+    from transformers import AutoTokenizer
+
+    tok = AutoTokenizer.from_pretrained(a.model)
+    prompts = load_prompts(a.prompts)
+    # drop the first few characters: a 200-character cut can start inside a character the decoder rendered oddly
+    keys = {pid: t[5:] if len(t) >= 200 else t for pid, t in prompts.items()}
+    hits = {pid: [] for pid in prompts}
+    for d in a.dirs:
+        with gzip.open(os.path.join(d, "texts.jsonl.gz"), "rt") as f:
+            for row, line in enumerate(f):
+                text = json.loads(line)
+                for pid, k in keys.items():
+                    i = text.find(k)
+                    while i != -1:
+                        hits[pid].append((d, row, i + len(k), text))
+                        i = text.find(k, i + 1)
+    out, n_ok = [], 0
+    for pid, t in sorted(prompts.items()):
+        rec = {"id": pid, "released_len": len(t), "n_hits": len(hits[pid])}
+        cands = []
+        for d, row, cend, text in hits[pid]:
+            enc = tok(text, add_special_tokens=True, truncation=True, max_length=4096, return_offsets_mapping=True)
+            ends = [j for j, (s, e) in enumerate(enc["offset_mapping"]) if e == cend and e > 0]
+            for j in ends:
+                ids = enc["input_ids"][: j + 1]
+                dec = tok.decode(ids, skip_special_tokens=True, clean_up_tokenization_spaces=False)
+                cands.append({"corpus_dir": d, "doc_row": row, "pos": j, "n_prefix_tokens": j + 1,
+                              "decoded_tail_matches": dec.endswith(t) or dec.endswith(keys[pid]), "prefix_ids": ids})
+        good = [c for c in cands if c["decoded_tail_matches"]]
+        rec["n_candidates"] = len(good)
+        if len(good) >= 1:
+            rec.update(good[0]); n_ok += 1
+        out.append(rec)
+    os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
+    with open(a.out, "w") as f:
+        for r in out:
+            f.write(json.dumps(r) + "\n")
+    lens = sorted(r["n_prefix_tokens"] for r in out if "n_prefix_tokens" in r)
+    print(f"located {n_ok} of {len(out)} prompts; ambiguous (>1 candidate): {sum(r['n_candidates'] > 1 for r in out)}")
+    if lens:
+        print(f"prefix tokens: min {lens[0]}, median {lens[len(lens) // 2]}, max {lens[-1]}")
+
+
 p = argparse.ArgumentParser()
 sub = p.add_subparsers(dest="cmd", required=True)
+l = sub.add_parser("locate")
+l.add_argument("--dirs", nargs="+", required=True)
+l.add_argument("--prompts", nargs="+", required=True)
+l.add_argument("--model", default="meta-llama/Llama-3.1-8B")
+l.add_argument("--out", required=True)
 t = sub.add_parser("tokens")
 t.add_argument("--hf-dataset", required=True)
 t.add_argument("--hf-config", default=None)
@@ -159,6 +214,6 @@ m.add_argument("--search-texts", action="store_true")
 m.add_argument("--model", default="meta-llama/Llama-3.1-8B")
 m.add_argument("--out", required=True)
 a = p.parse_args()
-{"tokens": cmd_tokens, "match": cmd_match}[a.cmd](a)
+{"tokens": cmd_tokens, "match": cmd_match, "locate": cmd_locate}[a.cmd](a)
 import sys; sys.stdout.flush(); sys.stderr.flush()
 os._exit(0)  # datasets streaming can leave a thread that blocks normal exit
