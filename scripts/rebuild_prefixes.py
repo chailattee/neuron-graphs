@@ -160,4 +160,5 @@ m.add_argument("--model", default="meta-llama/Llama-3.1-8B")
 m.add_argument("--out", required=True)
 a = p.parse_args()
 {"tokens": cmd_tokens, "match": cmd_match}[a.cmd](a)
+import sys; sys.stdout.flush(); sys.stderr.flush()
 os._exit(0)  # datasets streaming can leave a thread that blocks normal exit
