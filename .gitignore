@@ -3,3 +3,5 @@ __pycache__/
 artifacts/
 runs/
 data/goodfire/
+data/rebuild/
+.venv-rebuild/
