@@ -176,6 +176,8 @@ def cmd_locate(a):
         rec["n_candidates"] = len(good)
         if len(good) >= 1:
             rec.update(good[0]); n_ok += 1
+        if len(good) > 1:  # resolved later by comparing each candidate's top-1 next token with Goodfire's
+            rec["candidates"] = [{k: c[k] for k in ("corpus_dir", "doc_row", "pos", "prefix_ids")} for c in good]
         out.append(rec)
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     with open(a.out, "w") as f:
@@ -187,8 +189,63 @@ def cmd_locate(a):
         print(f"prefix tokens: min {lens[0]}, median {lens[len(lens) // 2]}, max {lens[-1]}")
 
 
+CORPORA = {"fineweb": ("HuggingFaceFW/fineweb-edu", "sample-10BT"), "wiki": ("wikimedia/wikipedia", "20231101.en"),
+           "finemath": ("HuggingFaceTB/finemath", "finemath-4plus")}
+
+
+def cmd_extract(a):
+    """Fill in prefix token ids for a targets file from prep_targets.py by re-streaming each corpus.
+
+    Row numbering follows the tokens stage: a text counts as a row when it has >= min_chars characters (every such
+    text tokenizes to >= 2 ids, so the tokens stage's other filter never fires). Only the needed rows are tokenized,
+    and streaming stops after the highest needed row. Each prefix is checked against the released text."""
+    from datasets import load_dataset
+    from transformers import AutoTokenizer
+
+    tok = AutoTokenizer.from_pretrained(a.model)
+    spec = json.load(open(a.targets))
+    wheres = [(q, w) for c in spec["communities"] for q in c["prompts"] for w in q["where"]]
+    for corpus, (name, cfg) in CORPORA.items():
+        need = {}
+        for q, w in wheres:
+            if w["corpus"] == corpus:
+                need.setdefault(w["doc_row"], []).append((q, w))
+        if not need:
+            continue
+        last, t0 = max(need), time.time()
+        ds = load_dataset(name, cfg, split="train", streaming=True).shuffle(seed=a.seed, buffer_size=a.shuffle_buffer)
+        row = -1
+        for ex in ds:
+            text = ex.get("text") or ""
+            if len(text) < a.min_chars:
+                continue
+            row += 1
+            if row in need:
+                ids = tok(text, add_special_tokens=True, truncation=True, max_length=a.max_length)["input_ids"]
+                for q, w in need[row]:
+                    w["prefix_ids"] = ids[: w["pos"] + 1]
+                    dec = tok.decode(w["prefix_ids"], skip_special_tokens=True, clean_up_tokenization_spaces=False)
+                    w["tail_ok"] = dec.endswith(q["text"]) or dec.endswith(q["text"][5:])
+            if row >= last:
+                break
+        ok = sum(w.get("tail_ok", False) for ws in need.values() for _, w in ws)
+        print(f"{corpus}: streamed {row + 1:,} rows in {(time.time() - t0) / 60:.1f} min; tail matches {ok} of "
+              f"{sum(len(v) for v in need.values())}", flush=True)
+    json.dump(spec, open(a.out, "w"))
+    bad = [q["id"] for q, w in wheres if not w.get("tail_ok")]
+    print(f"prompts with a failed or missing prefix: {sorted(set(bad))}")
+
+
 p = argparse.ArgumentParser()
 sub = p.add_subparsers(dest="cmd", required=True)
+x = sub.add_parser("extract")
+x.add_argument("--targets", required=True)
+x.add_argument("--seed", type=int, default=2)
+x.add_argument("--shuffle-buffer", type=int, default=20_000)
+x.add_argument("--min-chars", type=int, default=200)
+x.add_argument("--max-length", type=int, default=4096)
+x.add_argument("--model", default="meta-llama/Llama-3.1-8B")
+x.add_argument("--out", required=True)
 l = sub.add_parser("locate")
 l.add_argument("--dirs", nargs="+", required=True)
 l.add_argument("--prompts", nargs="+", required=True)
@@ -214,6 +271,6 @@ m.add_argument("--search-texts", action="store_true")
 m.add_argument("--model", default="meta-llama/Llama-3.1-8B")
 m.add_argument("--out", required=True)
 a = p.parse_args()
-{"tokens": cmd_tokens, "match": cmd_match, "locate": cmd_locate}[a.cmd](a)
+{"tokens": cmd_tokens, "match": cmd_match, "locate": cmd_locate, "extract": cmd_extract}[a.cmd](a)
 import sys; sys.stdout.flush(); sys.stderr.flush()
 os._exit(0)  # datasets streaming can leave a thread that blocks normal exit

@@ -38,7 +38,9 @@ def capture(model, ids, pos=-1):
         hs.append(layer.mlp.up_proj.register_forward_hook(lambda mod, a, o, l=l: put("up", l, o)))
         hs.append(layer.mlp.down_proj.register_forward_pre_hook(lambda mod, a, l=l: put("act", l, a[0])))
     try:
-        model(ids)
+        # keep only the last position's logits: full logits for a 4k-token prefix would be ~2 GB in fp32
+        out = model(ids, logits_to_keep=1) if pos == -1 else model(ids)
+        st["logits"] = out.logits[0, pos].float()
     finally:
         for h in hs:
             h.remove()
@@ -151,8 +153,10 @@ def main():
         spec = json.load(open(args.targets_file))
         for c in spec["communities"][:args.max_targets]:
             for q in c["prompts"][:args.n_prompts]:
+                # full prefixes from rebuild_prefixes.py extract, when present (several if the text was ambiguous)
+                cands = [w["prefix_ids"] for w in q.get("where", []) if w.get("tail_ok")]
                 jobs.append({"community": c["community"], "prompt_id": q["id"], "text": q["text"],
-                             "targets": [tuple(c["target"])]})
+                             "cands": cands, "b": q.get("b"), "targets": [tuple(c["target"])]})
     else:
         if args.targets.startswith("random:"):
             g = torch.Generator().manual_seed(0)
@@ -167,9 +171,29 @@ def main():
     worst = {"sum_vs_actual_rel": 0.0, "sum_vs_recomputed_rel": 0.0, "resid_err": 0.0, "reader_consistency": 0.0}
     t0 = time.time()
     for job in jobs:
-        ids = tok(job["text"], return_tensors="pt").input_ids.to(args.device)
-        st = capture(model, ids, args.pos)
-        run = {k: v for k, v in job.items() if k not in ("text", "targets")}
+        run = {k: v for k, v in job.items() if k not in ("text", "targets", "cands", "b")}
+        if job.get("cands"):
+            want = job["b"][0][0] if job.get("b") else None
+            chosen = None
+            for ci, cand in enumerate(job["cands"]):
+                ids = torch.tensor([cand], device=args.device)
+                st = capture(model, ids, args.pos)
+                top1 = tok.decode(int(st["logits"].argmax()))
+                if chosen is None or top1 == want:
+                    chosen = (ci, ids, st, top1)
+                if top1 == want:
+                    break
+            ci, ids, st, top1 = chosen
+            run.update(prefix="full", n_candidates=len(job["cands"]), chosen_candidate=ci)
+        else:
+            ids = tok(job["text"], return_tensors="pt").input_ids.to(args.device)
+            st = capture(model, ids, args.pos)
+            top1 = tok.decode(int(st["logits"].argmax()))
+            run.update(prefix="released_text")
+        probs = torch.softmax(st["logits"], -1)
+        run.update(top1=top1, top1_p=probs.max().item())
+        if job.get("b"):
+            run.update(b_top1=job["b"][0][0], b_top1_p=job["b"][0][1], top1_matches_b=top1 == job["b"][0][0])
         run.update(n_tokens=ids.shape[1], last_token=tok.decode(ids[0, args.pos]), targets=[])
         for L, i in job["targets"]:
             entry = {"layer": L, "idx": i, "act": st["act"][L][i].item()}
@@ -207,6 +231,8 @@ def main():
     os.makedirs(args.out, exist_ok=True)
     with open(os.path.join(args.out, "results.json"), "w") as f:
         json.dump(res, f, indent=1)
+    m = [r["top1_matches_b"] for r in res["runs"] if "top1_matches_b" in r]
+    worst["top1_matches_b"] = f"{sum(m)} of {len(m)}"
     print(json.dumps({"model": args.model, "n_layers": nL, "dtype": args.dtype, "n_prompts": len(jobs),
                       "seconds": round(res["seconds"], 2), **worst}))
 
