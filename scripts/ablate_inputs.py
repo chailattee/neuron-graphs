@@ -14,6 +14,9 @@ For each (target neuron, prompt):
   5. Control (--control-draws): the same for a matched random set (same count, same layers, |first-order effect|
      within 0.5x-2x of each ablated neuron's); runs carry control_draw and n_fallback (ablated neurons with no
      such peer, replaced by the nearest one by |effect|).
+  6. Size-matched control (--size-control-draws): random neurons from ranks --size-band by |first-order effect|,
+     any earlier layer, added in random order while they bring the exact direct change in the target's activation
+     closer to the real set's, until within --size-tol of it. Unmatched draws are recorded (matched false) and not run.
 """
 
 import argparse
@@ -112,11 +115,16 @@ def main():
     p.add_argument("--topn", default="20,100")
     p.add_argument("--control-draws", type=int, default=0, help="matched random control sets per (prompt, k)")
     p.add_argument("--control-modes", default="zero,mean", help="ablation modes for the control")
+    p.add_argument("--size-control-draws", type=int, default=0,
+                   help="random sets matched on the size of the direct change in the target's activation")
+    p.add_argument("--size-band", default="21,500", help="ranks (1-based, by |first-order effect|) to draw from")
+    p.add_argument("--size-tol", type=float, default=0.1, help="match within this fraction of the real direct change")
     p.add_argument("--out", required=True)
     p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     a = p.parse_args()
     ks, modes, topn = [int(x) for x in a.ks.split(",")], a.modes.split(","), [int(x) for x in a.topn.split(",")]
     control_modes = a.control_modes.split(",")
+    band = [int(x) for x in a.size_band.split(",")]
 
     if a.n_layers:
         from transformers import AutoConfig
@@ -164,6 +172,24 @@ def main():
         dg, du = first_order(g0, u0)
         cg, cu = split_inputs(model, st0, L, i, "gate")["mlp"], split_inputs(model, st0, L, i, "up")["mlp"]
         eff = dg * cg + du * cu  # [L, d_mlp]
+        # per-unit-activation reads of each earlier neuron's write by the target's gate and up (clean scale)
+        vg, vu = read_dir(model, st0, L, i, "gate"), read_dir(model, st0, L, i, "up")
+        wg = torch.stack([model.model.layers[l].mlp.down_proj.weight.T @ vg for l in range(L)])
+        wu = torch.stack([model.model.layers[l].mlp.down_proj.weight.T @ vu for l in range(L)])
+        act0 = torch.stack([st0["act"][l] for l in range(L)])
+        a0 = act_of(g0, u0).item()
+
+        def mode_vals(mode):  # [L, d_mlp] ablation value per neuron
+            if mode == "zero":
+                return torch.zeros_like(act0)
+            if mode == "mean":
+                return torch.stack([mean_act[l] for l in range(L)])
+            return torch.stack([clean[other]["act"][l] for l in range(L)])
+
+        def direct_change(mask, mode):
+            """Exact change in the target's activation if only the masked terms moved (clean RMSNorm scale)."""
+            d = (mode_vals(mode) - act0) * mask
+            return act_of(g0 + (d * wg).sum(), u0 + (d * wu).sum()).item() - a0
         order = torch.argsort(eff.abs().flatten(), descending=True)
         other = (n + 1 + int(torch.randint(0, max(1, len(jobs) - 1), (1,), generator=g))) % len(jobs)
         row = {"community": job["community"], "prompt_id": job["prompt_id"], "target": [L, i],
@@ -225,6 +251,35 @@ def main():
                     C.append((l, jj))
                 for mode in control_modes:
                     row["runs"].append({"k": k, "control_draw": draw, "n_fallback": n_fallback, **run_set(C, mode)})
+            # size-matched control: random neurons from ranks band[0]..band[1] (any earlier layer), added in random
+            # order when they bring the exact direct change closer to the real set's, until within size_tol of it
+            mS = torch.zeros_like(act0)
+            for l, j in S:
+                mS[l, j] = 1.0
+            pool = order[band[0] - 1:band[1]]
+            for draw in range(a.size_control_draws):
+                perm = pool[torch.randperm(len(pool), generator=g_ctrl).to(pool.device)]
+                for mode in control_modes:
+                    target = direct_change(mS, mode)
+                    m = torch.zeros_like(act0)
+                    cur = 0.0
+                    for ix in perm.tolist():
+                        if abs(cur - target) <= a.size_tol * abs(target):
+                            break
+                        l, j = ix // dM, ix % dM
+                        m[l, j] = 1.0
+                        new = direct_change(m, mode)
+                        if abs(new - target) < abs(cur - target):
+                            cur = new
+                        else:
+                            m[l, j] = 0.0
+                    matched = abs(cur - target) <= a.size_tol * abs(target)
+                    C = [(int(l), int(j)) for l, j in m.nonzero().tolist()]
+                    info = {"k": k, "size_control_draw": draw, "mode": mode, "matched": matched,
+                            "target_direct_change": target, "control_direct_change": cur, "n_neurons": len(C)}
+                    if matched:
+                        info.update(run_set(C, mode))
+                    row["runs"].append(info)
         res.append(row)
         if n == 0 or (n + 1) % 10 == 0:
             r = row["runs"][0]
@@ -233,7 +288,8 @@ def main():
                   f"came_back_frac {r['act']['came_back_frac']}", flush=True)
     os.makedirs(a.out, exist_ok=True)
     json.dump({"model": a.model, "ks": ks, "modes": modes, "topn": topn, "control_draws": a.control_draws,
-               "control_modes": control_modes, "seconds": time.time() - t0, "rows": res},
+               "control_modes": control_modes,
+               "size_control_draws": a.size_control_draws, "size_band": band, "size_tol": a.size_tol, "seconds": time.time() - t0, "rows": res},
               open(os.path.join(a.out, "results.json"), "w"))
     print(f"done: {len(res)} rows in {time.time() - t0:.1f} s")
 
