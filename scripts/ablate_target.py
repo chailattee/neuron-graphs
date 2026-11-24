@@ -11,6 +11,9 @@ For each (target neuron, prompt):
      change if only the target's term moved (RMSNorm scale fixed); came_back_frac on the reader's activation; the
      actual change split by source (target, heads, embedding, other neurons inside / outside the reader's clean top-N
      by |contribution|), each source split into an RMSNorm-scale part and a content part.
+  4. Control (--control-draws): per reader, ablate instead a random neuron in any layer before the reader (not the
+     target) whose |first-order effect| on the reader's activation is within 0.5x-2x of the target's, and measure that
+     reader the same way. "fallback" = no such neuron, the nearest one by |effect| was used.
 """
 
 import argparse
@@ -21,7 +24,7 @@ import time
 import torch
 
 from ablate_inputs import ablation_hooks, act_of, first_order, summarize
-from split import capture, readers
+from split import capture, readers, split_inputs
 
 
 def load_model(name, n_layers, device):
@@ -71,10 +74,13 @@ def main():
     p.add_argument("--n-readers", type=int, default=5)
     p.add_argument("--modes", default="zero,mean,resample")
     p.add_argument("--topn", default="20,100")
+    p.add_argument("--control-draws", type=int, default=0, help="random control neurons per reader")
+    p.add_argument("--control-modes", default="zero,mean", help="ablation modes for the control")
     p.add_argument("--out", required=True)
     p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     a = p.parse_args()
     modes, topn = a.modes.split(","), [int(x) for x in a.topn.split(",")]
+    control_modes = a.control_modes.split(",")
 
     model, tok = load_model(a.model, a.n_layers, a.device)
     nL, dM = model.config.num_hidden_layers, model.config.intermediate_size
@@ -85,6 +91,7 @@ def main():
     clean = [capture(model, j["ids"], -1) for j in jobs]
     mean_act = {l: torch.stack([st["act"][l] for st in clean]).mean(0) for l in range(nL)}
     g = torch.Generator().manual_seed(0)  # same draws as ablate_inputs.py, so resample partners match step 2
+    g_ctrl = torch.Generator().manual_seed(1)  # separate, so real runs match runs without the control
 
     res = []
     for n, (job, st0) in enumerate(zip(jobs, clean)):
@@ -100,30 +107,63 @@ def main():
                "readers": [{"reader": [l, j], "rank": r, "clean_effect": eff[l - L - 1, j].item(),
                             "act": act_of(st0["gate"][l][j], st0["up"][l][j]).item()}
                            for r, (l, j) in enumerate(R)],
-               "runs": []}
-        for mode in modes:
-            v = {"zero": torch.zeros((), device=a.device), "mean": mean_act[L][i],
-                 "resample": clean[other]["act"][L][i]}[mode]
-            hs = ablation_hooks(model, {L: (torch.tensor([i], device=a.device), v.reshape(1))}, -1)
+               "runs": [], "controls": []}
+        def measure(st1, l, j, S, vals):
+            gate = summarize(model, st0, st1, l, j, S, vals, "gate", topn)
+            up = summarize(model, st0, st1, l, j, S, vals, "up", topn)
+            g0, u0 = st0["gate"][l][j], st0["up"][l][j]
+            a_clean, a_abl = act_of(g0, u0).item(), st1["act"][l][j].item()
+            a_direct = act_of(g0 + gate["direct"], u0 + up["direct"]).item()
+            return {"reader": [l, j], "act": {
+                "clean": a_clean, "ablated": a_abl, "direct": a_direct,
+                "came_back_frac": (a_abl - a_direct) / (a_clean - a_direct)
+                if abs(a_clean - a_direct) > 1e-9 else None}, "gate": gate, "up": up}
+
+        def ablate(l, j, v):
+            hs = ablation_hooks(model, {l: (torch.tensor([j], device=a.device), v.reshape(1))}, -1)
             try:
-                st1 = capture(model, job["ids"], -1)
+                return capture(model, job["ids"], -1)
             finally:
                 for h in hs:
                     h.remove()
+
+        for mode in modes:
+            v = {"zero": torch.zeros((), device=a.device), "mean": mean_act[L][i],
+                 "resample": clean[other]["act"][L][i]}[mode]
+            st1 = ablate(L, i, v)
             run = {"mode": mode, "target_value": v.item(), "target_act_check": st1["act"][L][i].item(),
                    "top1_clean": tok.decode(int(st0["logits"].argmax())),
-                   "top1_ablated": tok.decode(int(st1["logits"].argmax())), "readers": []}
-            for l, j in R:
-                gate = summarize(model, st0, st1, l, j, [(L, i)], [v], "gate", topn)
-                up = summarize(model, st0, st1, l, j, [(L, i)], [v], "up", topn)
-                g0, u0 = st0["gate"][l][j], st0["up"][l][j]
-                a_clean, a_abl = act_of(g0, u0).item(), st1["act"][l][j].item()
-                a_direct = act_of(g0 + gate["direct"], u0 + up["direct"]).item()
-                run["readers"].append({"reader": [l, j], "act": {
-                    "clean": a_clean, "ablated": a_abl, "direct": a_direct,
-                    "came_back_frac": (a_abl - a_direct) / (a_clean - a_direct)
-                    if abs(a_clean - a_direct) > 1e-9 else None}, "gate": gate, "up": up})
+                   "top1_ablated": tok.decode(int(st1["logits"].argmax())),
+                   "readers": [measure(st1, l, j, [(L, i)], [v]) for l, j in R]}
             row["runs"].append(run)
+        # per-reader random control: a random neuron in any layer before the reader (not the target) whose
+        # first-order effect on that reader's activation is within 0.5x-2x of the target's; else the nearest one
+        for draw in range(a.control_draws):
+            for r, (l, j) in enumerate(R):
+                dg_r, du_r = first_order(st0["gate"][l][j], st0["up"][l][j])
+                eff_r = (dg_r * split_inputs(model, st0, l, j, "gate")["mlp"]
+                         + du_r * split_inputs(model, st0, l, j, "up")["mlp"]).abs()  # [l, d_mlp]
+                e = eff_r[L, i]
+                ok = (eff_r >= 0.5 * e) & (eff_r <= 2 * e)
+                ok[L, i] = False
+                cand = ok.flatten().nonzero().flatten()
+                fallback = len(cand) == 0
+                if fallback:
+                    dist = (eff_r - e).abs()
+                    dist[L, i] = float("inf")
+                    ix = int(dist.flatten().argmin())
+                else:
+                    ix = int(cand[int(torch.randint(0, len(cand), (1,), generator=g_ctrl))])
+                lc, jc = ix // dM, ix % dM
+                for mode in control_modes:
+                    v = {"zero": torch.zeros((), device=a.device), "mean": mean_act[lc][jc]}[mode]
+                    st1 = ablate(lc, jc, v)
+                    row["controls"].append({"draw": draw, "mode": mode, "rank": r, "control": [lc, jc],
+                                            "fallback": fallback, "n_candidates": len(cand),
+                                            "control_clean_effect": eff_r[lc, jc].item(),
+                                            "target_clean_effect": e.item(),
+                                            "control_act_check": st1["act"][lc][jc].item(), "control_value": v.item(),
+                                            **measure(st1, l, j, [(lc, jc)], [v])})
         res.append(row)
         if n == 0 or (n + 1) % 10 == 0:
             r0 = row["runs"][0]["readers"][0]
@@ -133,6 +173,7 @@ def main():
                   f"came_back_frac {r0['act']['came_back_frac']}", flush=True)
     os.makedirs(a.out, exist_ok=True)
     json.dump({"model": a.model, "modes": modes, "topn": topn, "n_readers": a.n_readers,
+               "control_draws": a.control_draws, "control_modes": control_modes,
                "seconds": time.time() - t0, "rows": res}, open(os.path.join(a.out, "results.json"), "w"))
     print(f"done: {len(res)} rows in {time.time() - t0:.1f} s")
 
