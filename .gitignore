@@ -5,3 +5,4 @@ runs/
 data/goodfire/
 data/rebuild/
 .venv-rebuild/
+.DS_Store
