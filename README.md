@@ -1,4 +1,6 @@
-# neuron-graphs
+# Recovery in Goodfire's neuron communities
+
+see [results.md](results.md)
 
 When MLP neurons in Llama-3.1-8B are ablated, how much of their effect comes back, and is it carried by neurons that were absent before or by neurons already contributing that got stronger? Asked for single target neurons (their inputs and readers) and for released neuron communities.
 
